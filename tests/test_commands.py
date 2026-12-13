@@ -73,5 +73,12 @@ def test_register_adds_the_command():
         def register_command(self, name, handler, **kw):
             seen.update(name=name, handler=handler, **kw)
 
+        def register_hook(self, name, callback):
+            seen.update(hook=name, callback=callback)
+
+        def get_config(self, key, default=None):
+            return default
+
     mom.register(Ctx())
     assert seen["name"] == "mom" and seen["handler"] is commands.handle
+    assert seen["hook"] == "pre_llm_call" and seen["callback"] is mom.pre_llm_call

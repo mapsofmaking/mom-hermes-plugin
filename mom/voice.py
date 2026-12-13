@@ -17,6 +17,11 @@ LINES = {
     "unknown_command": "I don't know `{verb}`.",
     "did_you_mean": "Did you mean `!mom {suggestion}`?",
     "usage": "Usage: `!mom {verb} {args}`",
+    "room_not_declared": (
+        "I only work in rooms a collective has declared, and this one isn't. "
+        "A coordinator can declare it in the collective's `collective.ttl`: "
+        "`sc:chatRoom [ sc:platform \"{platform}\" ; sc:chatId \"{room}\" ]`."
+    ),
 }
 
 
