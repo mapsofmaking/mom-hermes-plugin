@@ -1,0 +1,7 @@
+name: mom
+version: 0.1.0
+description: >
+  Maps of Making commands for Hermes. `/mom <verb>` (typed `!mom <verb>` on
+  Matrix) answers from the public Maps of Making SPARQL endpoint with no
+  model call. Slice 1: help, find, network (read-only).
+author: Maps of Making
