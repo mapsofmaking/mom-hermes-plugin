@@ -1,11 +1,12 @@
 name: mom
-version: 0.2.0
+version: 0.3.0
 description: >
   Maps of Making commands for Hermes. `/mom <verb>` (typed `!mom <verb>` on
   Matrix) answers from the public Maps of Making SPARQL endpoint with no
   model call. Slice 1: help, find, network (read-only). Slice 2: room gate,
   in a group room Bernard answers only when a collective declares the room
-  (sc:chatRoom in its collective.ttl).
+  (sc:chatRoom in its collective.ttl). Slice 2b: a space's Matrix room
+  (contactPoint in its space.ttl) counts too; aliases resolve to room ids.
 author: Maps of Making
 provides_tools: []
 provides_hooks:

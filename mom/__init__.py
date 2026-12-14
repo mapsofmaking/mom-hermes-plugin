@@ -11,6 +11,7 @@ def pre_llm_call(platform: str = "", **_payload):
 
 
 def register(ctx):
-    gate.configure(lambda: ctx.get_config("collectives", []) or gate._env_collectives())
+    gate.configure(lambda: gate.document_urls(lambda key: ctx.get_config(key, None)),
+                   lambda: str(ctx.get_config("matrix_homeserver", "") or "").strip() or gate._env_homeserver())
     ctx.register_command("mom", handle, description=DESCRIPTION, args_hint=ARGS_HINT)
     ctx.register_hook("pre_llm_call", pre_llm_call)
