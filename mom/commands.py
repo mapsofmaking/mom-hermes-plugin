@@ -1,11 +1,9 @@
 """The `/mom` command: parse the verb, call core, answer in Bernard's voice."""
 from __future__ import annotations
 
-import asyncio
 import difflib
 
 from . import core
-from .gate import gate
 from .voice import say
 
 DESCRIPTION = "Maps of Making: look up spaces and networks"
@@ -77,19 +75,11 @@ async def _network(rest: str) -> str:
                        len(spaces), core.NETWORK_LIMIT, seeded)
 
 
-def refusal(platform, room) -> str:
-    platform = str(getattr(platform, "value", platform) or "")
-    return say("room_not_declared", platform=platform, room=room or "?")
-
-
 async def handle(raw_args: str, source=None, **_context) -> str:
     """Entry point Hermes calls for `/mom ...` (and `!mom ...` on Matrix).
 
     `source` is the Hermes SessionSource of the message; Hermes passes it because it is declared.
     """
-    decision = await asyncio.to_thread(gate.check_source, source)
-    if not decision.allowed:
-        return refusal(getattr(source, "platform", ""), getattr(source, "chat_id", ""))
     text = (raw_args or "").strip()
     if not text:
         return help_text()

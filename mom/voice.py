@@ -17,12 +17,6 @@ LINES = {
     "unknown_command": "I don't know `{verb}`.",
     "did_you_mean": "Did you mean `!mom {suggestion}`?",
     "usage": "Usage: `!mom {verb} {args}`",
-    "room_not_declared": (
-        "I only work in declared rooms, and this one isn't. "
-        "Declare it on the space's card in mom-home (\"Matrix room\" field; an alias like "
-        "`#yourspace:server` works), or in the collective's `collective.ttl`: "
-        "`sc:chatRoom [ sc:platform \"{platform}\" ; sc:chatId \"{room}\" ]`."
-    ),
 }
 
 
